@@ -4,7 +4,7 @@ Plataforma de aprendizaje interactivo para niños de 6 a 10 años, en español. 
 
 | Mundo | Aventuras |
 |---|---|
-| 🔢 **Isla de los Números** (Matemáticas y Lógica) | Contar, Ojo rápido, ¿Cuál es mayor?, El salto de la rana (recta numérica), Sumas, Restas, Decenas y unidades, Patrones, Figuras y cuerpos, Balanza mágica (pre-álgebra), Grupos iguales (multiplicación), Fracciones de pizza, El reloj, Sudoku de animales |
+| 🔢 **Isla de los Números** (Matemáticas y Lógica) | Contar, Ojo rápido, ¿Cuál es mayor?, El salto de la rana (recta numérica), Sumas, Restas, Sumas y restas de 1º, Decenas y unidades, Patrones, Figuras y cuerpos, Balanza mágica (pre-álgebra), Grupos iguales (multiplicación), Fracciones de pizza, El reloj, Sudoku de animales |
 | 🔬 **Bosque de la Ciencia** (Ciencias y Experimentación) | ¿Flota o se hunde?, Laboratorio de colores, Hielo, agua y vapor (simulación de partículas), El mundo animal, Ciclos de la vida, El jardín secreto (experimento de crecimiento), Mi cuerpo, Viaje al espacio, La fuerza de los imanes |
 | 📚 **Castillo de las Letras** (Lectura y Lenguaje) | ¿Con qué suena?, Memorama de letras, Arma la palabra (sílabas), Escribe la palabra (y dictado), El tambor de sílabas, Rimas divertidas, Leo y descubro, Ordena la oración, Cuentos mágicos, Palabras mágicas |
 | 🥋 **Dojo de Judo** (japonés del judo) | 8 cintas con las 95 palabras de la lista del sensei (Mi dojo, Saludos, ¡A entrenar!, Direcciones y tamaños, Pedacitos de técnicas, Posturas y lugares, Judogui y combate, Tipos de técnicas) + Palabras del árbitro, El sensei dice, Mi libreta y Examen de cinta |

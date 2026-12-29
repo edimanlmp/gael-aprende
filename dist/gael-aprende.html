@@ -4138,6 +4138,114 @@ window.GA_AUDIO = {"audio/judo/_omedeto.mp3": "data:audio/mpeg;base64,SUQzBAAAAA
     },
   });
 
+  // ======================= SUMAS Y RESTAS DE 1º =======================
+  // Como en primero de primaria: juntar, agregar, quitar, completar y comparar.
+  GA.skill({
+    id: 'sumres', area: 'math', title: 'Sumas y restas de 1º', icon: '🏫',
+    desc: 'Practica lo de la escuela: juntar, agregar, quitar, completar y comparar.',
+    levels: ['Juntar y quitar hasta 10', 'Con signos + y −', 'Completar hasta 10', 'Hasta 20', '¿Cuántos más?', 'Dos cifras'],
+    lessons: {
+      1: [
+        { say: 'En la escuela sumamos cuando juntamos o agregamos. Tres manzanas y dos más son cinco.', html: '<span style="font-size:2.6rem">🍎🍎🍎 + 🍎🍎 = 5</span>' },
+        { say: 'Restamos cuando quitamos. Si hay cinco y se van dos, quedan tres.', html: '<span style="font-size:2.6rem">🍎🍎🍎<span style="opacity:.3">🍎🍎</span> = 3</span>' },
+      ],
+      3: [{ say: 'Completar es preguntar cuántos faltan. Si tengo seis y quiero diez, faltan cuatro.', html: V.tenFrame(6) }],
+      5: [{ say: 'Comparar es ver la diferencia. Si uno tiene ocho y el otro cinco, el primero tiene tres más.', html: '<span style="font-size:2rem">⭐⭐⭐⭐⭐⭐⭐⭐<br>⭐⭐⭐⭐⭐</span>' }],
+      6: [{ say: 'Con números de dos cifras, suma o resta primero las unidades y luego las decenas. Aquí no hace falta llevar.', html: '<span style="font-size:2.2rem">2<b style="color:#FF6B6B">4</b> + 1<b style="color:#FF6B6B">3</b> = 37</span>' }],
+    },
+    make(L, ctx) {
+      const o = GA.pick(OBJ);
+      const name = GA.pick(NAMES);
+      let kind, a, b, ans, prompt, say, sign, shown;
+
+      if (L === 1) {
+        kind = GA.pick(['juntar', 'quitar']);
+        if (kind === 'juntar') { a = GA.rand(1, 6); b = GA.rand(1, 10 - a); ans = a + b; }
+        else { a = GA.rand(3, 10); b = GA.rand(1, a - 1); ans = a - b; }
+        prompt = kind === 'juntar' ? `Junta los grupos. ¿${cuantos(o)} hay en total?` : `Había ${a}. Se quitaron ${b}. ¿${cuantos(o)} quedan?`;
+        say = prompt;
+        shown = kind === 'juntar' ? `${a} + ${b}` : `${a} − ${b}`;
+      } else if (L === 2) {
+        kind = GA.pick(['suma', 'resta']);
+        if (kind === 'suma') { a = GA.rand(1, 8); b = GA.rand(1, 10 - a); ans = a + b; sign = '+'; }
+        else { a = GA.rand(3, 10); b = GA.rand(1, a - 1); ans = a - b; sign = '−'; }
+        prompt = kind === 'suma'
+          ? `${name} tiene ${a} ${o.p} y le dan ${b} más. ¿${cuantos(o)} tiene ahora?`
+          : `${name} tenía ${a} ${o.p} y regaló ${b}. ¿${cuantos(o)} le quedan?`;
+        say = `${prompt} ${a} ${kind === 'suma' ? 'más' : 'menos'} ${b}.`;
+        shown = `${a} ${sign} ${b}`;
+      } else if (L === 3) {
+        kind = 'completar';
+        a = GA.rand(2, 9); b = 10; ans = 10 - a;
+        prompt = `${name} tiene ${a} ${o.p} y quiere llegar a 10. ¿${cuantos(o)} le faltan?`;
+        say = prompt;
+        shown = `${a} + ? = 10`;
+      } else if (L === 4) {
+        kind = GA.pick(['suma', 'resta']);
+        if (kind === 'suma') { a = GA.rand(4, 12); b = GA.rand(2, Math.min(9, 20 - a)); ans = a + b; sign = '+'; }
+        else { a = GA.rand(11, 20); b = GA.rand(2, 9); ans = a - b; sign = '−'; }
+        prompt = `Resuelve: ${a} ${sign} ${b}`;
+        say = `¿Cuánto es ${a} ${kind === 'suma' ? 'más' : 'menos'} ${b}?`;
+        shown = `${a} ${sign} ${b}`;
+      } else if (L === 5) {
+        kind = 'comparar';
+        a = GA.rand(6, 12); b = GA.rand(2, a - 1); ans = a - b;
+        prompt = `${name} tiene ${a} ${o.p} y Lumi tiene ${b}. ¿${cuantos(o)} más tiene ${name}?`;
+        say = prompt;
+        shown = `${a} − ${b}`;
+      } else {
+        kind = GA.pick(['suma', 'resta']);
+        if (kind === 'suma') {
+          a = GA.rand(1, 6) * 10 + GA.rand(0, 6);
+          b = GA.rand(1, 8 - Math.floor(a / 10)) * 10 + GA.rand(0, 9 - (a % 10));
+          ans = a + b; sign = '+';
+        } else {
+          a = GA.rand(3, 9) * 10 + GA.rand(2, 9);
+          b = GA.rand(1, Math.floor(a / 10) - 1) * 10 + GA.rand(0, a % 10);
+          if (b < 10) b += 10;
+          ans = a - b; sign = '−';
+        }
+        prompt = `Resuelve: ${a} ${sign} ${b}`;
+        say = `¿Cuánto es ${a} ${kind === 'suma' ? 'más' : 'menos'} ${b}?`;
+        shown = `${a} ${sign} ${b}`;
+      }
+
+      GA.fresh(ctx, [L, kind, a, b]);
+      const explain = kind === 'juntar' || kind === 'suma'
+        ? { text: `${a} más ${b} es ${ans}. Si sumas, el total crece.`, html: L <= 2 ? emojis(a, o.e) + ' + ' + emojis(b, o.e) : null }
+        : kind === 'completar'
+          ? { text: `Al ${a} le faltan ${ans} para llegar a 10. ${a} + ${ans} = 10.`, html: V.tenFrame(a, ans, true) }
+          : kind === 'comparar'
+            ? { text: `${a} es ${ans} más que ${b}, porque ${b} + ${ans} = ${a}.` }
+            : { text: `${a} menos ${b} es ${ans}. Puedes comprobarlo: ${ans} + ${b} = ${a}.`, html: L === 1 ? emojis(ans, o.e) + `<span style="opacity:.3">${emojis(b, o.e)}</span>` : null };
+
+      return {
+        text: prompt,
+        say,
+        render(stage, api) {
+          if (L >= 2 && L !== 3) stage.append(h('div', { class: 'word-problem' }, prompt));
+          if (L === 1 && kind === 'juntar') {
+            stage.append(h('div', { class: 'row' }, h('div', { html: emojis(a, o.e, 2.2) }), h('div', { class: 'big-expr' }, '+'), h('div', { html: emojis(b, o.e, 2.2) })));
+          } else if (L === 1) {
+            stage.append(h('div', { html: `<div style="font-size:2.2rem;text-align:center">${o.e.repeat(ans)}<span style="opacity:.28">${o.e.repeat(b)}</span></div>` }));
+          } else if (L === 3) {
+            stage.append(h('div', { class: 'word-problem' }, prompt), h('div', { html: V.tenFrame(a) }));
+          } else if (L === 5) {
+            stage.append(h('div', { html: `<div style="display:grid;gap:8px;justify-items:start;font-size:1.7rem"><div>${name}: ${o.e.repeat(a)}</div><div>Lumi: ${o.e.repeat(b)}</div></div>` }));
+          }
+          if (kind === 'completar') stage.append(h('div', { class: 'big-expr' }, a, '+', h('span', { class: 'q' }, '?'), '=', '10'));
+          else stage.append(h('div', { class: 'big-expr' }, shown, '=', h('span', { class: 'q' }, '?')));
+          if (L >= 4) stage.append(h('button', { class: 'btn btn-white btn-sm', onclick: (e) => { api.hintUsed(); e.target.replaceWith(GA.html(L === 6 ? `<div class="row">${blocksHTML(a)}<span class="big-expr">${sign}</span>${blocksHTML(b)}</div>` : `<div style="font-size:1.5rem">${kind === 'suma' ? emojis(a, o.e, 1.4) + ' + ' + emojis(b, o.e, 1.4) : emojis(ans, o.e, 1.4) + `<span style="opacity:.28">${emojis(b, o.e, 1.4)}</span>`}</div>`)); } }, '💡 Ver con dibujos'));
+          const hi = L === 6 ? 99 : 20;
+          stage.append(L === 1 ? ui.answerChoices(GA.numOptions(ans, 4, 0, 10).map((v) => ({ label: v, ok: v === ans })), api) : ui.answerNumpad(ans, api, { maxLen: hi > 20 ? 2 : 2 }));
+        },
+        hint: kind === 'completar' ? 'Cuenta los huecos del marco hasta llegar a 10.' : kind === 'comparar' ? 'Cuenta cuántos le sobran al que tiene más.' : kind === 'juntar' || kind === 'suma' ? 'Empieza por el número más grande y cuenta hacia adelante.' : 'Cuenta hacia atrás lo que se quitó.',
+        explain,
+        tag: 'sumres-' + kind,
+      };
+    },
+  });
+
   // ======================= DECENAS Y UNIDADES =======================
   function buildBlocks(stage, api, target, opts) {
     let H = 0, T = 0, U = 0;
