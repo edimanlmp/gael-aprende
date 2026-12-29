@@ -75,6 +75,7 @@
 
   // ---------- Almacenamiento ----------
   const KEY = 'gael-aprende-v1';
+  const BACKUP_KEY = 'gael-aprende-v1-backup';
   function freshProfile() {
     return {
       v: 1, name: '', avatar: '🦊', created: Date.now(), stars: 0, stickers: [], medals: [],
@@ -82,11 +83,27 @@
       settings: { voice: true, sfx: true, rate: 0.92, roundLen: 6, unlockAll: false, autoRead: true, voiceName: '' },
     };
   }
+  function progressScore(d) {
+    if (!d || typeof d !== 'object') return 0;
+    const dragons = d.dragons && typeof d.dragons === 'object' ? Object.keys(d.dragons).length : 0;
+    const stars = Number(d.stars) || 0;
+    const medals = Array.isArray(d.medals) ? d.medals.length : 0;
+    const days = d.days && typeof d.days === 'object' ? Object.keys(d.days).length : 0;
+    return dragons * 1000 + stars + medals * 10 + days;
+  }
+  function readJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
   GA.store = {
     data: null,
     load() {
-      try { this.data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { this.data = null; }
-      return this.normalize();
+      const primary = readJSON(KEY);
+      const backup = readJSON(BACKUP_KEY);
+      // Si el perfil actual se vació (otra forma de abrir el archivo), recupera el respaldo.
+      this.data = progressScore(backup) > progressScore(primary) ? backup : primary;
+      this.normalize();
+      if (progressScore(this.data) > 0) this.save();
+      return this.data;
     },
     normalize() {
       const base = freshProfile();
@@ -95,8 +112,19 @@
       for (const k in base) if (!(k in this.data)) this.data[k] = base[k];
       return this.data;
     },
-    save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch (e) { /* almacenamiento no disponible */ } },
-    reset() { this.data = freshProfile(); this.save(); },
+    save() {
+      try {
+        const txt = JSON.stringify(this.data);
+        localStorage.setItem(KEY, txt);
+        const backup = readJSON(BACKUP_KEY);
+        if (progressScore(this.data) >= progressScore(backup)) localStorage.setItem(BACKUP_KEY, txt);
+      } catch (e) { /* almacenamiento no disponible */ }
+    },
+    reset() {
+      this.data = freshProfile();
+      try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* almacenamiento no disponible */ }
+      this.save();
+    },
     exportText() { return JSON.stringify(this.data); },
     importText(txt) {
       const d = JSON.parse(txt);

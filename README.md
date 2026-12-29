@@ -11,8 +11,9 @@ Plataforma de aprendizaje interactivo para niños de 6 a 10 años, en español. 
 
 ## Cómo abrirla
 
-- **Computadora:** doble clic en `index.html` (Chrome, Safari o Edge).
+- **Computadora:** doble clic en `index.html` (Chrome, Safari o Edge). Ábrela siempre en el mismo navegador: el progreso (dragones, estrellas, niveles) se guarda ahí.
 - **Tablet:** ejecuta `python3 build.py` y copia `dist/gael-aprende.html` a la tablet (por AirDrop, Drive o correo) y ábrelo en el navegador. En iPad: Compartir → "Agregar a pantalla de inicio" para usarla como app.
+- Si un día aparece el perfil vacío, el panel de padres puede restaurar un respaldo. La app también guarda una copia de seguridad automática en el mismo navegador.
 - Necesita internet sólo para las tipografías; sin conexión funciona con letras del sistema.
 
 La voz usa la síntesis de voz del dispositivo. En Mac/iPad, para una voz más natural: Ajustes → Accesibilidad → Contenido leído → Voces → Español (México) → descarga "Paulina" (versión mejorada).

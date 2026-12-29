@@ -1,4 +1,6 @@
 .DS_Store
 respaldo-gael.txt
+respaldo-recuperado.json
+restaurar-progreso.html
 *.local
 .tools/
